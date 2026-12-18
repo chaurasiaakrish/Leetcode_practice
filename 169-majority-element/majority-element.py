@@ -1,11 +1,12 @@
 class Solution:
     def majorityElement(self, nums: list[int]) -> int:
-        freq={}
-        maxx=float("-inf")
-        for i in nums:
-            freq[i]=freq.get(i,0)+1
-        for i in freq:
-            maxx=max(maxx,freq[i])
-        for j in freq:
-            if freq[j]==maxx:
-                return j
+        candidate = None
+        count=0
+        for num in nums:
+            if count==0:
+                candidate =num
+            if candidate==num:
+                count+=1
+            elif candidate != num:
+                count-=1
+        return candidate         
